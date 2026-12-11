@@ -1,0 +1,9 @@
+[collapsed]
+⎿ Update settings.py ✔
+
+[expanded]
+⎿ Update settings.py ✔
+⎿ +1 -1
+@@ -7,1 +7,1 @@
+   7 -old value
+   7 +new value

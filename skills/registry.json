@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "skills": [
+    {
+      "name": "memory-management",
+      "path": "memory-management",
+      "description": "判断信息是否具有长期价值，并生成可审查的 Memory Update。",
+      "triggers": ["记住用户信息", "沉淀项目决策", "更新长期偏好", "整理任务状态"],
+      "excludes": ["保存全部聊天记录", "在未确认事实时创建长期记忆", "代替项目内容分析"],
+      "input_types": ["conversation", "task-result", "project-discussion"],
+      "output_type": "memory-update",
+      "capability_requirements": []
+    },
+    {
+      "name": "task-planning",
+      "path": "task-planning",
+      "description": "把复杂目标拆解为有优先级、风险和下一步的可执行计划。",
+      "triggers": ["目标拆解", "制定计划", "确定优先级", "识别风险", "安排下一步"],
+      "excludes": ["直接执行计划", "简单单步问答", "纯内容成稿"],
+      "input_types": ["goal", "constraints", "current-state"],
+      "output_type": "task-plan",
+      "capability_requirements": []
+    },
+    {
+      "name": "knowledge-analysis",
+      "path": "knowledge-analysis",
+      "description": "分析用户提供的资料并沉淀为结构化、可追溯的知识。",
+      "triggers": ["分析论文", "理解 PDF", "解析技术资料", "总结网页内容", "建立知识关联"],
+      "excludes": ["主动搜索外部资料", "只做格式润色", "没有材料却要求事实调研"],
+      "input_types": ["document", "paper", "web-content", "technical-material"],
+      "output_type": "knowledge-note",
+      "capability_requirements": []
+    },
+    {
+      "name": "writing",
+      "path": "writing",
+      "description": "结合用户偏好和项目上下文起草、改写或完善正式内容。",
+      "triggers": ["撰写 Markdown", "编写 PRD", "生成报告", "内容改写", "形成总结"],
+      "excludes": ["缺少事实依据时编造内容", "以外部调研为主要目标", "只需分析资料而不需成稿"],
+      "input_types": ["writing-request", "user-preferences", "project-context", "source-notes"],
+      "output_type": "written-artifact",
+      "capability_requirements": []
+    },
+    {
+      "name": "research",
+      "path": "research",
+      "description": "围绕研究问题查找、筛选、交叉验证并综合外部信息。",
+      "triggers": ["信息调研", "竞品调研", "技术研究", "查找资料", "来源分析"],
+      "excludes": ["只分析用户已提供的单份材料", "无来源的观点生成", "直接替用户做最终决策"],
+      "input_types": ["research-question", "scope", "constraints"],
+      "output_type": "research-report",
+      "capability_requirements": ["external-search", "source-read"]
+    }
+  ]
+}

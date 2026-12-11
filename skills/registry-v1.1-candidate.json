@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.1-candidate",
+  "status": "mock-only",
+  "skills": [
+    {
+      "name": "calendar",
+      "path": "calendar",
+      "description": "查询已授权日历的日程并解释完整性和时间范围。",
+      "triggers": ["查询日程", "查看日历", "会议冲突", "空闲时间", "calendar", "schedule"],
+      "excludes": ["只需制定计划", "创建或修改事件", "读取他人日历"],
+      "input_types": ["calendar-query", "bounded-time-window", "bound-calendar"],
+      "output_type": "calendar-read-interpretation",
+      "capability_requirements": ["calendar-read"]
+    }
+  ]
+}

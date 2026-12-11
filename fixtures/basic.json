@@ -1,0 +1,23 @@
+{
+  "replyModels": ["default-model", "mock-alternate"],
+  "reasoningEfforts": {"mock-alternate": ["low", "medium", "high"]},
+  "history": {
+    "mock-session-1": [
+      {"role": "user", "text": "上次讨论了什么？"},
+      {"role": "assistant", "text": "我们讨论了终端界面的布局。"}
+    ]
+  },
+  "events": [
+    {"type": "text_delta", "text": "我先检查"},
+    {"type": "text_delta", "text": "相关文件。"},
+    {"type": "tool_start", "id": "tool-1", "name": "read_file", "input": {"path": "src/auth/login.ts"}},
+    {"type": "tool_end", "id": "tool-1", "ok": true, "output": "Read src/auth/login.ts (120 lines)"},
+    {"type": "tool_start", "id": "tool-2", "name": "update_file", "input": {"path": "src/auth/login.ts"}},
+    {"type": "tool_end", "id": "tool-2", "ok": true, "output": "@@ -42,1 +42,1 @@\n- if (token) {\n+ if (token && !isExpired(token)) {"},
+    {"type": "permission_request", "id": "permission-1", "tool": "bash", "detail": "npm install lodash"},
+    {"type": "usage", "inputTokens": 23, "outputTokens": 18, "cost": 0.04},
+    {"type": "error", "message": "示例错误事件"},
+    {"type": "done"}
+  ]
+}
+

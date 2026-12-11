@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "status": "frozen",
+  "frozen_at": "2026-09-23",
+  "selection_rule": "Skills request capabilities; the Agent resolves concrete tools and applies permissions per call.",
+  "mappings": [
+    {
+      "skill": "memory-management",
+      "required_capabilities": [],
+      "optional_capabilities": [],
+      "tool_candidates": [],
+      "memory_context": {
+        "required_when_available": true,
+        "categories": ["Decision", "Project", "Preference", "User", "Knowledge", "Task", "Conversation"],
+        "purpose": "Compare the candidate with the target category and directly related records through the Memory Gateway."
+      },
+      "constraints": [
+        "The skill can propose a Memory Update without tools.",
+        "Use the Memory Gateway, not File tools, to retrieve or persist Memory.",
+        "Retrieve only the target category and directly related records.",
+        "Persist only a reviewed Memory Update through the Memory Repository."
+      ]
+    },
+    {
+      "skill": "task-planning",
+      "required_capabilities": [],
+      "optional_capabilities": ["file-read", "file-search", "git-status", "file-write"],
+      "tool_candidates": ["file.read", "file.search", "git.status", "file.write"],
+      "memory_context": {
+        "required_when_available": true,
+        "categories": ["Decision", "Project", "Task", "Preference", "User"],
+        "purpose": "Reuse project decisions, current progress, active tasks, user constraints, and workflow preferences."
+      },
+      "constraints": [
+        "Use tools only when project state materially affects the plan.",
+        "File tools read project artifacts, not the Memory store.",
+        "Writing a plan to disk requires the user request to include file creation or modification."
+      ]
+    },
+    {
+      "skill": "knowledge-analysis",
+      "required_capabilities": [],
+      "optional_capabilities": ["file-read", "file-search", "url-read", "command-run", "file-write"],
+      "tool_candidates": ["file.read", "file.search", "browser.open", "terminal.run", "file.write"],
+      "memory_context": {
+        "required_when_available": true,
+        "categories": ["Decision", "Project", "Knowledge", "Preference"],
+        "purpose": "Connect the material to prior decisions, project context, existing knowledge, and analysis preferences."
+      },
+      "constraints": [
+        "Use browser.open only for a supplied or already selected source; new-source discovery belongs to research.",
+        "Use terminal.run only for bounded extraction or transformation after dynamic permission review.",
+        "Never claim analysis of unread content."
+      ]
+    },
+    {
+      "skill": "writing",
+      "required_capabilities": [],
+      "optional_capabilities": ["file-read", "file-search", "file-write", "git-diff"],
+      "tool_candidates": ["file.read", "file.search", "file.write", "git.diff"],
+      "memory_context": {
+        "required_when_available": true,
+        "categories": ["Decision", "Project", "Preference", "User", "Knowledge"],
+        "purpose": "Apply confirmed decisions, project facts, user preferences, profile context, and relevant knowledge."
+      },
+      "constraints": [
+        "Read relevant Memory through the Memory Gateway, not File tools.",
+        "File tools read or write the requested artifact only.",
+        "Do not use Browser tools to silently expand a writing task into research.",
+        "Review changes after writing when editing an existing artifact."
+      ]
+    },
+    {
+      "skill": "research",
+      "required_capabilities": ["external-search", "source-read"],
+      "optional_capabilities": ["file-read", "file-write"],
+      "tool_candidates": ["browser.search", "browser.open", "file.read", "file.write"],
+      "memory_context": {
+        "required_when_available": true,
+        "categories": ["Decision", "Project", "Knowledge", "Preference"],
+        "purpose": "Reuse research scope decisions, project context, known material, and source preferences without leaking private context."
+      },
+      "constraints": [
+        "Minimize private context included in external queries.",
+        "Preserve source provenance for material claims.",
+        "Saving a report is optional and requires task authorization."
+      ]
+    }
+  ]
+}

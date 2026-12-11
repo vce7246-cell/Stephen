@@ -1,0 +1,8 @@
+{
+  "name": "stephen-development",
+  "private": true,
+  "scripts": {
+    "test": "python -m pytest -q -p no:cacheprovider tests/tui && python -m unittest tests.runtime.test_database_snapshot tests.runtime.test_release_migration tests.runtime.test_daily_task_scope tests.runtime.test_daily_task tests.runtime.test_daily_task_review tests.runtime.test_codex_models tests.runtime.test_codex_executor_alignment tests.runtime.test_historical_charge_receipts && python -m tests.packaging.daily_journey && python -m tests.packaging.model_switch_journey",
+    "demo": "python -m stephen_tui.demo"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.1-candidate",
+  "status": "mock-only",
+  "tools": [
+    {
+      "id": "calendar.read",
+      "version": "1.0",
+      "category": "calendar",
+      "description": "读取已授权日历在指定时间窗内的事件。",
+      "capabilities": ["calendar-read"],
+      "effects": ["read-external"],
+      "risk": "medium",
+      "authorization": "task-authorized",
+      "input_contract": ["account_ref", "calendar_ref", "window_start", "window_end", "display_timezone"],
+      "output_contract": "calendar-read-result-v1",
+      "constraints": ["bound-account-and-calendar", "31-day-window", "bounded-results", "no-write", "incomplete-is-not-free"],
+      "provider": {"type": "mock", "binding": {"adapter_id": "calendar-read-mock-v1", "operation": "fake_calendar.read", "version": "1.0"}}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+>_ Stephen v0.1.0
+local-proxy/gpt-6-luna · ~/stephen ·
+/help
+
+╭──────────────────────────────────────╮
+│ >                                    │
+│                                      │
+│                                      │
+╰──────────────────────────────────────╯
+思考强度 · local-proxy/gpt-6-luna
+❯ 模型默认（当前）
+  low
+  medium
+  high
+  xhigh
+  max
+default · main · ctx — · $0.00

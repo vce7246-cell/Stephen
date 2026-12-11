@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .term { font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+    .art { line-height: 1.05; white-space: pre; letter-spacing: 0; }
+    .txt { line-height: 1.5; white-space: pre; }
+    .btn { padding: 2px 10px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted-foreground); }
+    .btn.on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+<div class="py-2 space-y-3">
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pb-2 border-b border-[var(--card-border)] text-xs">
+    <div class="flex items-center gap-1"><span class="text-[var(--muted-foreground)] mr-1">版本</span>
+      <button class="btn on" data-v="full">完整 ≥90列</button>
+      <button class="btn" data-v="compact">紧凑 ≥50列</button>
+      <button class="btn" data-v="minimal">极简 &lt;50列</button>
+    </div>
+    <div class="flex items-center gap-1"><span class="text-[var(--muted-foreground)] mr-1">配色</span>
+      <button class="btn on" data-p="aurora">Aurora</button>
+      <button class="btn" data-p="ember">Ember</button>
+      <button class="btn" data-p="mono">Mono</button>
+    </div>
+    <div class="flex items-center gap-1"><span class="text-[var(--muted-foreground)] mr-1">终端</span>
+      <button class="btn on" data-t="dark">深色</button>
+      <button class="btn" data-t="light">浅色</button>
+    </div>
+  </div>
+
+  <div id="term" class="term rounded-lg overflow-x-auto p-4" style="background:#0d1117;color:#c9d1d9">
+    <div id="art" class="art"></div>
+    <div id="info" class="txt mt-3"></div>
+    <div id="box" class="txt mt-3 rounded-md px-2" style="border:1px solid #30363d;display:inline-block;min-width:60%">&gt; <span style="background:currentColor">&nbsp;</span></div>
+  </div>
+</div>
+<script>
+const ART = {"full": ["██▄         █     ███████╗████████╗███████╗██████╗ ██╗  ██╗███████╗███╗   ██╗", " ▀██▄     ▀▀█▀▀   ██╔════╝╚══██╔══╝██╔════╝██╔══██╗██║  ██║██╔════╝████╗  ██║", "   ▀██▄     ▀     ███████╗   ██║   █████╗  ██████╔╝███████║█████╗  ██╔██╗ ██║", "   ▄██▀           ╚════██║   ██║   ██╔══╝  ██╔═══╝ ██╔══██║██╔══╝  ██║╚██╗██║", " ▄██▀             ███████║   ██║   ███████╗██║     ██║  ██║███████╗██║ ╚████║", "██▀    ████████   ╚══════╝   ╚═╝   ╚══════╝╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝  ╚═══╝"], "compact": ["██▄         █                          ", " ▀██▄     ▀▀█▀▀   ╔═╗╔╦╗╔═╗╔═╗╦ ╦╔═╗╔╗╔", "   ▀██▄     ▀     ╚═╗ ║ ║╣ ╠═╝╠═╣║╣ ║║║", "   ▄██▀           ╚═╝ ╩ ╚═╝╩  ╩ ╩╚═╝╝╚╝", " ▄██▀                                  ", "██▀    ████████                        "]};
+const PAL = {
+  aurora: [[0x34,0xE3,0xB0],[0x3B,0xA7,0xFF],[0x7C,0x5C,0xFF]],
+  ember:  [[0xFF,0xB3,0x47],[0xFF,0x6B,0x6B],[0xD9,0x46,0xEF]],
+  mono:   null
+};
+const TERM = { dark: {bg:'#0d1117', fg:'#c9d1d9', dim:'#7d8590', border:'#30363d'},
+               light:{bg:'#f6f8fa', fg:'#1f2328', dim:'#656d76', border:'#d0d7de'} };
+let st = { v:'full', p:'aurora', t:'dark' };
+
+function grad(stops, t){
+  const n = stops.length-1, s = Math.min(Math.floor(t*n), n-1), lt = t*n - s;
+  const a = stops[s], b = stops[s+1];
+  return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*lt)).join(',')})`;
+}
+function colorize(lines){
+  const w = Math.max(...lines.map(l=>[...l].length));
+  const stops = PAL[st.p];
+  return lines.map(l => [...l].map((ch,i) => {
+    if (ch===' ') return ' ';
+    const c = stops ? grad(stops, i/(w-1)) : TERM[st.t].fg;
+    return `<span style="color:${c}">${ch}</span>`;
+  }).join('')).join('\n');
+}
+function render(){
+  const T = TERM[st.t], stops = PAL[st.p];
+  const accent = stops ? grad(stops, 0.5) : T.fg;
+  const term = document.getElementById('term');
+  term.style.background = T.bg; term.style.color = T.fg;
+  document.getElementById('box').style.borderColor = T.border;
+  const art = document.getElementById('art'), info = document.getElementById('info');
+  const dim = s => `<span style="color:${T.dim}">${s}</span>`;
+  if (st.v === 'minimal') {
+    art.innerHTML = `<span style="color:${accent};font-weight:700">&gt;_</span> <b>Stephen</b> ${dim('v0.1.0')}`;
+    art.className = 'txt';
+    info.innerHTML = dim('~/projects/foo · default-model · /help');
+  } else {
+    art.className = 'art';
+    art.innerHTML = colorize(ART[st.v]);
+    info.innerHTML =
+      `${dim('v0.1.0')}  <span style="color:${accent}">●</span> default-model  ${dim('·')}  ~/projects/foo\n` +
+      dim(`Tips: 输入 <span style="color:${T.fg}">/</span> 查看命令 · <span style="color:${T.fg}">@</span> 引用文件 · <span style="color:${T.fg}">!</span> 执行 shell · <span style="color:${T.fg}">shift+tab</span> 切换模式`);
+  }
+}
+document.querySelectorAll('[data-v],[data-p],[data-t]').forEach(b => b.onclick = () => {
+  const k = b.dataset.v ? 'v' : b.dataset.p ? 'p' : 't';
+  st[k] = b.dataset[k];
+  document.querySelectorAll(`[data-${k}]`).forEach(x => x.classList.toggle('on', x===b));
+  render();
+});
+render();
+</script>
+</body>
+</html>

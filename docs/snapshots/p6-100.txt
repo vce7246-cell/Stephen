@@ -1,0 +1,9 @@
+╭─ Bash command ─────────────────────────────╮
+│  npm install lodash                         │
+│                                             │
+│  是否允许执行？                              │
+│  ❯ 1. Yes                                  │
+│    2. Yes, 本会话内不再询问此工具         │
+│    3. No, 并告诉 Stephen 该怎么做 (esc)    │
+╰───────────────────────────────────────────╯
+auto-edit on (shift+tab)      main · ctx 23% · $0.04

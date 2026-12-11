@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stephen-tui"
+dynamic = ["version"]
+description = "Stephen terminal interface and agent runtime"
+requires-python = ">=3.11"
+dependencies = ["textual==8.2.8", "pathspec>=0.12.1,<1", "tzdata; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+business = ["prompt-toolkit==3.0.52", "tokenizers==0.22.2", "cryptography", "pypdf", "python-docx"]
+dev = ["pytest>=8,<9", "pyfiglet>=1,<2", "pyte>=0.8,<1", "pywinpty==3.1.2; sys_platform == 'win32'", "reportlab>=4,<5"]
+
+[project.scripts]
+stephen = "stephen_tui.cli:main"
+stephen-demo = "stephen_tui.demo:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "stephen_tui.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["stephen_tui*", "runtime", "runtime.*", "fixtures"]
+
+[tool.setuptools.package-data]
+fixtures = ["basic.json"]
+"runtime.cli" = ["requirements-tui.txt", "requirements-deepseek.txt"]
+"runtime.database" = ["migrations/*.sql"]
+"runtime.release" = ["public/*.html"]
+
+[tool.setuptools.data-files]
+"share/stephen" = ["tools/registry-v1.1-candidate.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/tui"]
+

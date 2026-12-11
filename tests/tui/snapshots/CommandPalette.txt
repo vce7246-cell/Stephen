@@ -1,0 +1,9 @@
+[first]
+❯ /mode        切换权限模式
+  /model       打开模型选择列表
+  /compact     压缩历史上下文
+
+[next]
+  /mode        切换权限模式
+❯ /model       打开模型选择列表
+  /compact     压缩历史上下文
